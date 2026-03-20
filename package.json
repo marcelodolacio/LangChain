@@ -1,0 +1,25 @@
+{
+  "name": "cap-2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --env-file .env --import tsx --inspect --watch src/index.ts",
+    "test:dev": "node --env-file .env --import tsx --inspect --watch --test ./tests/**/*.test.ts",
+    "test": "node --env-file .env --import tsx --test ./tests/**/*.test.ts",
+    "langgraph:serve": "npx @langchain/langgraph-cli@latest dev --tunnel"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@langchain/core": "^1.1.19",
+    "fastify": "^5.8.2",
+    "langchain": "^1.2.17"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0"
+  }
+}
