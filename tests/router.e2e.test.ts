@@ -3,40 +3,43 @@ import assert from 'node:assert/strict'
 import { createServer } from '../src/server.ts'
 
 
-test('command upper transforms message into UPPERCASE', async () => {
+test('command upper transforma a mensagem em MAIÚSCULO', async () => {
     const app = createServer()
     const msg = 'make THis message UPPER please!'
     const expected = msg.toUpperCase()
     const response = await app.inject({
         method: 'POST',
         url: '/chat',
-        body:{ question: msg }
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: msg })
     })
     assert.equal(response.statusCode, 200)
     assert.equal(response.body, expected)
 })
 
-test('command upper transforms message into LOWERCASE', async () => {
+test('command lower transforma a mensagem em minúsculo', async () => {
     const app = createServer()
     const msg = 'MAKE THIS MESSAGE LOWER PLEASE!'
     const expected = msg.toLowerCase()
     const response = await app.inject({
         method: 'POST',
         url: '/chat',
-        body:{ question: msg }
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: msg })
     })
     assert.equal(response.statusCode, 200)
     assert.equal(response.body, expected)
 })
 
-test('command upper transforms message into UNKNOWN', async () => {
+test('comando desconhecido retorna mensagem de fallback', async () => {
     const app = createServer()
     const msg = 'HEY THERE!'
-    const expected = "Unknown command. Try 'make this uppercase' or 'convert to lowercase'"
+    const expected = 'Comando não identificado'
     const response = await app.inject({
         method: 'POST',
         url: '/chat',
-        body:{ question: msg }
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: msg })
     })
     assert.equal(response.statusCode, 200)
     assert.equal(response.body, expected)
